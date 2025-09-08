@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(){
+
+    char MotCache[7]={'y', 'o', 'u', 'c', 'o', 'd', 'e'};
+    char MotCacheAffiche[7]={'-', '-', '-', '-', '-', '-', '-'};                  //declaration 
+    char search;
+    int conteur=7;
+
+    while (conteur > 0){
+        printf("Le mot cache pour trouver : ");
+        for(int i=0; i<7; i++){                                     //affichage de la forme
+        printf(" %c ", MotCacheAffiche[i]);
+        }
+        printf("\n");
+
+        printf("Entrez une lettre cachee : \n");                    //scan le carater que search
+        scanf(" %c", &search);
+
+        int found = 0;                                             //declarinaha hna bach dir reset chaque tour
+
+       for (int j=0; j<7; j++) {
+             if(search == MotCache[j]){
+                 MotCacheAffiche[j] = search;                    //recherche le caratere w scan f il place ila kan trouver
+                 conteur -= 1;                 //conteur bach ydir -1 kol mera kanel9aw caracter wenwa9fo lgame mnin yewsal l 0
+                 found += 1;
+             }   
+        }
+        if (found == 0){
+             printf("la lettre '%c' n'est pas trouvee \n", search);          //ila madernach changement found ghadi teb9a == 0
+         }else{
+            printf("la lettre '%c' est trouvee \n", search);             //ila kan changement found !=0 neprintiw 
+         }
+    }
+    printf("Excellent tu as trouver le mot cache youcode .");                        //print game won
+    
+
+
+    return 0;
+}
