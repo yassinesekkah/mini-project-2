@@ -6,10 +6,10 @@ int main(){
     char MotCache[7]={'y', 'o', 'u', 'c', 'o', 'd', 'e'};
     char MotCacheAffiche[7]={'-', '-', '-', '-', '-', '-', '-'};                  //declaration 
     char search;
-    int conteur=7;
+    int comteur=7;
     int try = 5;
 
-    while (conteur > 0 && try > 0){
+    while (comteur > 0 && try > 0){
         printf("Le mot cache pour trouver : ");
         for(int i=0; i<7; i++){                                     //affichage de la forme
         printf(" %c ", MotCacheAffiche[i]);
@@ -23,20 +23,20 @@ int main(){
 
        for (int j=0; j<7; j++) {
              if(search == MotCache[j] && MotCacheAffiche[j] == '-'){       
-                 MotCacheAffiche[j] = search;                    //recherche le caratere w scan f il place ila kan trouver
-                 conteur -= 1;                      //conteur bach ydir -1 kol mera kanel9aw caracter wenwa9fo lgame mnin yewsal l 0
+                 MotCacheAffiche[j] = search;                    //recherche le caractere w scan f il place ila kan trouver
+                 comteur -= 1;                      //comteur bach ydir -1 kol mera kanel9aw caracter wenwa9fo lgame mnin yewsal l 0
                  found += 1;
              }   
         }
         if (found == 0){
             try --; 
-            printf("la lettre '%c' n'est pas trouvee attemp %d \n", search, try);       //ila madernach changement found ghadi teb9a == 0
-                                          
+            printf("la lettre '%c' n'est pas trouvee attemp %d \n", search, try);   //ila madernach changement found ghadi teb9a == 0 et 
+                                                                                    //et affiche les tentatives restantes
          }else{
             printf("la lettre '%c' est trouvee \n", search);             //ila kan changement found !=0 neprintiw 
          }
     }
-    if (conteur == 0){
+    if (comteur == 0){
               printf("Excellent tu as trouver le mot cache youcode .");                        //print game won
     }
     else{
